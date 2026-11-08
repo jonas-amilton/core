@@ -27,6 +27,7 @@ final class PostRequest extends FormRequest
             'excerpt' => ['nullable', 'string', 'max:500'],
             'body' => ['required', 'string', 'max:50000'],
             'cover' => ['nullable', 'string', 'max:2048'],
+            'cover_media_id' => ['nullable', 'integer', 'exists:media,id'],
             'published' => ['boolean'],
             'translations' => ['nullable', 'array'],
             'translations.*.title' => ['nullable', 'string', 'max:200'],

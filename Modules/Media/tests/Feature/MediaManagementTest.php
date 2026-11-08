@@ -171,7 +171,35 @@ class MediaManagementTest extends TestCase
 
         $media = Media::firstOrFail();
 
-        Post::factory()->create(['slug' => 'capa-media', 'cover' => $media->url()]);
+        Post::factory()->create([
+            'slug' => 'capa-media',
+            'cover' => $media->url(),
+            'cover_media_id' => $media->id,
+        ]);
+
+        $this->delete(route('media.destroy', $media))
+            ->assertRedirect()
+            ->assertSessionHasErrors('media');
+
+        $this->assertDatabaseHas('media', ['id' => $media->id]);
+        Storage::disk('public')->assertExists($media->path);
+    }
+
+    public function test_a_blog_cover_is_protected_by_the_media_id_even_when_the_url_is_stale(): void
+    {
+        $this->actingAs(User::factory()->create());
+
+        $this->post(route('media.store'), [
+            'file' => UploadedFile::fake()->image('capa.jpg'),
+        ]);
+
+        $media = Media::firstOrFail();
+
+        Post::factory()->create([
+            'slug' => 'capa-url-obsoleta',
+            'cover' => '/storage/media/renomeado.jpg',
+            'cover_media_id' => $media->id,
+        ]);
 
         $this->delete(route('media.destroy', $media))
             ->assertRedirect()

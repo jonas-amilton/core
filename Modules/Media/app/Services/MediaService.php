@@ -75,10 +75,10 @@ final class MediaService
     public function usage(Media $media): int
     {
         // Pages keep media ids inside their blocks; products attach media
-        // through a pivot and blog covers store the URL as a plain string.
+        // through a pivot and blog covers point at the media row by FK.
         return $this->pages->countUsingMedia($media->id)
             + Product::query()->whereHas('media', fn (Builder $query): Builder => $query->whereKey($media->id))->count()
-            + Post::query()->where('cover', $media->url())->count();
+            + Post::query()->where('cover_media_id', $media->id)->count();
     }
 
     /**

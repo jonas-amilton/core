@@ -158,6 +158,9 @@ final class EloquentPageRepository implements PageRepository
 
     public function countUsingMedia(int $mediaId): int
     {
+        // shortcut: loads every page row to scan blocks in memory, fine up to
+        // ~500 pages; upgrade to a media_ids JSON column + whereJsonContains
+        // when the pages panel grows.
         return Page::query()
             ->get(['id', 'blocks'])
             ->filter(fn (Page $page): bool => collect($page->blocks ?? [])->contains(

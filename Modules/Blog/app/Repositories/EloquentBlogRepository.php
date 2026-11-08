@@ -75,6 +75,7 @@ final class EloquentBlogRepository implements BlogRepository
             'excerpt' => $data->excerpt,
             'body' => $data->body,
             'cover' => $data->cover,
+            'cover_media_id' => $data->coverMediaId,
             'published_at' => $publishedAt,
             'translations' => $data->translations !== [] ? $data->translations : null,
         ]);
@@ -89,6 +90,7 @@ final class EloquentBlogRepository implements BlogRepository
             'excerpt' => $data->excerpt,
             'body' => $data->body,
             'cover' => $data->cover,
+            'cover_media_id' => $data->coverMediaId,
             'published_at' => $publishedAt,
             'translations' => $data->translations !== [] ? $data->translations : null,
         ]);

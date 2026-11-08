@@ -21,6 +21,7 @@ use Modules\Blog\Database\Factories\PostFactory;
  * @property string $body
  * @property array<string, array<string, mixed>>|null $translations
  * @property string|null $cover
+ * @property int|null $cover_media_id
  * @property Carbon|null $published_at
  * @property Carbon|null $created_at
  * @property Carbon|null $updated_at
@@ -41,6 +42,7 @@ class Post extends Model
         'excerpt',
         'body',
         'cover',
+        'cover_media_id',
         'translations',
         'published_at',
     ];
@@ -86,6 +88,7 @@ class Post extends Model
             'category_id' => $this->category_id,
             'published_at' => $this->published_at?->toIso8601String(),
             'cover' => $this->cover,
+            'cover_media_id' => $this->cover_media_id,
             'updated_at' => $this->updated_at?->toIso8601String(),
         ];
     }

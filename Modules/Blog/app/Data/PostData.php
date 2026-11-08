@@ -16,6 +16,7 @@ final readonly class PostData
         public ?string $excerpt,
         public string $body,
         public ?string $cover,
+        public ?int $coverMediaId,
         public bool $published,
         public array $translations = [],
     ) {}
@@ -32,6 +33,7 @@ final readonly class PostData
             excerpt: self::string($data['excerpt'] ?? null),
             body: (string) $data['body'],
             cover: self::string($data['cover'] ?? null),
+            coverMediaId: isset($data['cover_media_id']) ? (int) $data['cover_media_id'] : null,
             published: (bool) ($data['published'] ?? false),
             translations: is_array($data['translations'] ?? null) ? $data['translations'] : [],
         );

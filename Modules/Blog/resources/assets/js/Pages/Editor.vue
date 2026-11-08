@@ -16,6 +16,7 @@ type Post = {
     excerpt: string | null;
     body: string;
     cover: string | null;
+    cover_media_id: number | null;
     published_at: string | null;
     updated_at: string | null;
     translations: Record<
@@ -65,6 +66,7 @@ const form = useForm({
     excerpt: props.post?.excerpt ?? '',
     body: props.post?.body ?? '',
     cover: props.post?.cover ?? '',
+    cover_media_id: props.post?.cover_media_id ?? null,
     published:
         props.post?.published_at !== null &&
         props.post?.published_at !== undefined,
@@ -125,6 +127,7 @@ function remove(): void {
 
 function pickCover(media: PickedMedia): void {
     form.cover = media.url;
+    form.cover_media_id = media.id;
 }
 </script>
 
